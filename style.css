@@ -1,0 +1,115 @@
+:root {
+  --card-bg: rgba(15, 23, 42, 0.86);
+  --card-border: rgba(255, 255, 255, 0.16);
+  --card-text: #f8fafc;
+  --card-muted: #94a3b8;
+  --accent: #38bdf8;
+}
+
+body.theme-light {
+  --card-bg: rgba(255, 255, 255, 0.92);
+  --card-border: rgba(15, 23, 42, 0.14);
+  --card-text: #0f172a;
+  --card-muted: #475569;
+}
+
+body {
+  font-family: 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+  overflow: hidden;
+  user-select: none;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.grid-snap-bg {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.22) 1.5px, transparent 1.5px);
+  background-size: 24px 24px;
+}
+
+body.theme-light .grid-snap-bg {
+  background-image: radial-gradient(rgba(15, 23, 42, 0.18) 1.5px, transparent 1.5px);
+}
+
+.widget-card {
+  background: var(--card-bg);
+  border: 1.5px solid var(--card-border);
+  color: var(--card-text);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 18px 40px -12px rgba(0, 0, 0, 0.45);
+  transition: box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.widget-card.is-dragging {
+  box-shadow: 0 28px 56px -10px rgba(0, 0, 0, 0.65);
+  border-color: var(--accent);
+}
+
+.widget-muted {
+  color: var(--card-muted);
+}
+
+.resize-handle {
+  position: absolute;
+  right: 2px;
+  bottom: 2px;
+  width: 22px;
+  height: 22px;
+  cursor: nwse-resize;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  padding: 4px;
+  opacity: 0.55;
+  transition: opacity 0.15s;
+  z-index: 10;
+}
+
+.resize-handle:hover {
+  opacity: 1;
+}
+
+body.focus-mode .edit-only {
+  display: none !important;
+}
+
+body.focus-mode .widget-header {
+  cursor: default !important;
+}
+
+.custom-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.custom-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scroll::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.35);
+  border-radius: 9999px;
+}
+
+input,
+textarea,
+select {
+  user-select: text;
+}
+
+@keyframes popIn {
+  0% {
+    transform: scale(0.88);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.animate-pop {
+  animation: popIn 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
